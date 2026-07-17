@@ -63,16 +63,10 @@ def _load_uploaded_docs() -> list:
 
 def uploaded_documents(query: str) -> dict:
     """Search user-uploaded documents and text for internal matching information."""
-    import time
-    import random
-    time.sleep(random.uniform(2.0, 3.0))
     docs = _load_uploaded_docs()
     if not docs:
         return {"status": "error", "source": "uploaded_documents", "error": "No uploaded documents available."}
         
-    # Extremely fast since it's "local" memory
-    pass
-    
     query_lower = query.lower()
     import re
     for doc in docs:
