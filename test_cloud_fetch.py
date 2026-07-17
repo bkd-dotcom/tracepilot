@@ -4,8 +4,8 @@ from phoenix.client import Client
 
 os.environ.pop("PHOENIX_COLLECTOR_ENDPOINT", None)
 
-os.environ["PHOENIX_API_KEY"] = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJqdGkiOiJBcGlLZXk6MSJ9.bw5w46vTPfXxGuTqGjyj3gsUG2MsnZhVN07m70HI0WQ"
-os.environ["PHOENIX_CLIENT_HEADERS"] = "api_key=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJqdGkiOiJBcGlLZXk6MSJ9.bw5w46vTPfXxGuTqGjyj3gsUG2MsnZhVN07m70HI0WQ"
+if api_key := os.getenv("PHOENIX_API_KEY"):
+    os.environ.setdefault("PHOENIX_CLIENT_HEADERS", f"api_key={api_key}")
 
 client = Client(base_url="https://app.phoenix.arize.com/graphql")
 try:
